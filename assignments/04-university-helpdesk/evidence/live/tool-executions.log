@@ -1,0 +1,9 @@
+Live Gemini and Tavily
+
+[tool] helpdesk get_university_information {"topic":"library"}
+[tool] helpdesk get_university_information {"topic":"fees"}
+[tool] helpdesk get_university_information {"topic":"attendance"}
+[tool] helpdesk get_university_information {"topic":"examination"}
+[tool] helpdesk get_university_information {"topic":"fees"}
+[tool] helpdesk get_university_information {"topic":"hostel Wi-Fi password"}
+[tool] helpdesk get_university_information {"topic":"scholarship"}

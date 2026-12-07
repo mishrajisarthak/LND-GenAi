@@ -1,0 +1,8 @@
+Simulated provider responses · actual HTTP requests and tool execution
+
+[tool] career tavily_search {"query":"junior frontend developer India React job requirements"}
+[tool] career tavily_search {"query":"junior backend developer India Node.js job requirements"}
+[tool] career tavily_search {"query":"entry level AI engineer India Python job requirements"}
+[tool] career tavily_search {"query":"junior backend developer Singapore Node.js job requirements"}
+[tool] career tavily_search {"query":"junior frontend developer India React job requirements"}
+[tool] career tavily_search {"query":"fixture: no search results"}

@@ -1,0 +1,142 @@
+{
+  "mode": "Simulated provider responses · actual HTTP requests and tool execution",
+  "report": [
+    {
+      "id": "03-career-research",
+      "title": "Career Research Assistant",
+      "route": "/career/analyze",
+      "results": [
+        {
+          "name": "Frontend developer in India",
+          "requestBody": {
+            "targetRole": "Frontend Developer",
+            "currentSkills": [
+              "React",
+              "CSS"
+            ],
+            "experienceLevel": "Fresher",
+            "location": "India"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Market requirements for Frontend Developer (sample): An India-based junior frontend role asks for React, TypeScript, accessibility and browser testing.\nStrengths: React, CSS\nSkill gaps: Prioritize the core requirements above.\nWeek 1: Study the core building blocks.\nWeek 2: Create a small version and add tests.\nWeek 3: Deploy and document it.\nWeek 4: Polish the project and practise explaining decisions.\nProject: Build a role-specific portfolio project with a README.\nSource: https://example.com/india/frontend"
+          },
+          "passed": true
+        },
+        {
+          "name": "Backend developer in India",
+          "requestBody": {
+            "targetRole": "Backend Developer",
+            "currentSkills": [
+              "JavaScript",
+              "Node.js"
+            ],
+            "experienceLevel": "Fresher",
+            "location": "India"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Market requirements for Backend Developer (sample): A junior India posting asks for Node.js, SQL, REST API design and Docker.\nStrengths: JavaScript, Node.js\nSkill gaps: Prioritize the core requirements above.\nWeek 1: Study the core building blocks.\nWeek 2: Create a small version and add tests.\nWeek 3: Deploy and document it.\nWeek 4: Polish the project and practise explaining decisions.\nProject: Build a role-specific portfolio project with a README.\nSource: https://example.com/india/backend"
+          },
+          "passed": true
+        },
+        {
+          "name": "AI engineer with no starting skills",
+          "requestBody": {
+            "targetRole": "AI Engineer",
+            "currentSkills": [],
+            "experienceLevel": "Fresher",
+            "location": "India"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Market requirements for AI Engineer (sample): An entry-level India posting asks for Python, evaluation basics and a small deployed ML application.\nStrengths: You can start from first principles.\nSkill gaps: Prioritize the core requirements above.\nWeek 1: Study the core building blocks.\nWeek 2: Create a small version and add tests.\nWeek 3: Deploy and document it.\nWeek 4: Polish the project and practise explaining decisions.\nProject: Build a role-specific portfolio project with a README.\nSource: https://example.com/india/ai"
+          },
+          "passed": true
+        },
+        {
+          "name": "Backend developer in Singapore",
+          "requestBody": {
+            "targetRole": "Backend Developer",
+            "currentSkills": [
+              "Node.js"
+            ],
+            "experienceLevel": "Fresher",
+            "location": "Singapore"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Market requirements for Backend Developer (sample): A junior Singapore role asks for Node.js, SQL, REST APIs and automated tests.\nStrengths: Node.js\nSkill gaps: Prioritize the core requirements above.\nWeek 1: Study the core building blocks.\nWeek 2: Create a small version and add tests.\nWeek 3: Deploy and document it.\nWeek 4: Polish the project and practise explaining decisions.\nProject: Build a role-specific portfolio project with a README.\nSource: https://example.com/singapore/backend"
+          },
+          "passed": true
+        },
+        {
+          "name": "Three-week roadmap",
+          "requestBody": {
+            "targetRole": "Frontend Developer",
+            "currentSkills": [
+              "React"
+            ],
+            "experienceLevel": "Fresher",
+            "location": "India",
+            "weeksAvailable": 3
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Market requirements for Frontend Developer (sample): An India-based junior frontend role asks for React, TypeScript, accessibility and browser testing.\nStrengths: React\nSkill gaps: Prioritize the core requirements above.\nWeek 1: Study the core building blocks.\nWeek 2: Create a small version and add tests.\nWeek 3: Deploy and document it.\nProject: Build a role-specific portfolio project with a README.\nSource: https://example.com/india/frontend"
+          },
+          "passed": true
+        },
+        {
+          "name": "Tavily returns no results",
+          "requestBody": {
+            "targetRole": "Backend Developer",
+            "currentSkills": [
+              "JavaScript"
+            ],
+            "experienceLevel": "Fresher",
+            "location": "India"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Search did not return usable evidence for this role and location. Current market requirements could not be verified. Try again with a broader role or location."
+          },
+          "passed": true
+        },
+        {
+          "name": "Missing target role",
+          "requestBody": {
+            "targetRole": "",
+            "currentSkills": [
+              "React"
+            ],
+            "experienceLevel": "Fresher",
+            "location": "India"
+          },
+          "status": 400,
+          "responseBody": {
+            "error": "Invalid or missing fields: targetRole."
+          },
+          "passed": true
+        },
+        {
+          "name": "Invalid skills array",
+          "requestBody": {
+            "targetRole": "Backend Developer",
+            "currentSkills": [
+              "JavaScript",
+              42
+            ],
+            "experienceLevel": "Fresher",
+            "location": "India"
+          },
+          "status": 400,
+          "responseBody": {
+            "error": "Invalid or missing fields: currentSkills.1."
+          },
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

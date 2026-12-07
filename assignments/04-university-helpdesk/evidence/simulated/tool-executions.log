@@ -1,0 +1,9 @@
+Simulated provider responses · actual HTTP requests and tool execution
+
+[tool] helpdesk get_university_information {"topic":"library"}
+[tool] helpdesk get_university_information {"topic":"fees"}
+[tool] helpdesk get_university_information {"topic":"attendance"}
+[tool] helpdesk get_university_information {"topic":"examination"}
+[tool] helpdesk get_university_information {"topic":"fees"}
+[tool] helpdesk get_university_information {"topic":"hostel Wi-Fi"}
+[tool] helpdesk get_university_information {"topic":"scholarship"}

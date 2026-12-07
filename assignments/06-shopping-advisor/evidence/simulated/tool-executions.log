@@ -1,0 +1,11 @@
+Simulated provider responses · actual HTTP requests and tool execution
+
+[tool] shopping search_product {"productName":"MacBook Air"}
+[tool] shopping filter_products {"category":"laptop","maxPrice":60000}
+[tool] shopping check_stock {"productName":"Dell Inspiron"}
+[tool] shopping filter_products {"category":"laptop","maxPrice":60000,"minRamGB":16}
+[tool] shopping search_product {"productName":"ASUS Vivobook"}
+[tool] shopping tavily_search {"query":"ASUS Vivobook 16GB India online price"}
+[tool] shopping filter_products {"category":"laptop","maxPrice":60000}
+[tool] shopping filter_products {"category":"accessories","maxPrice":60000}
+[tool] shopping calculate_bundle {"items":[{"productName":"ASUS Vivobook","quantity":1},{"productName":"Logitech Mouse","quantity":1},{"productName":"Mechanical Keyboard","quantity":1}],"maxPrice":60000}

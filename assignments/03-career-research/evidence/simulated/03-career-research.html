@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Career Research Assistant</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;padding:26px 38px;font-family:Arial,sans-serif;background:#eaf0f5;color:#132a40}
+  main{max-width:1520px;margin:auto} h1{margin:0 0 7px;font-size:30px} p{margin:6px 0 14px;font-size:15px}
+  code,pre{font-family:Consolas,monospace} article{border:1px solid #becedc;background:white;border-radius:7px;padding:9px 13px;margin:0 0 8px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #dbe5ed;padding-bottom:5px}
+  h2{font-size:16px;margin:0} h3{font-size:12px;margin:0 0 3px;color:#304c66}
+  .columns{display:grid;grid-template-columns:38% minmax(0,1fr);gap:16px;margin-top:5px}
+  pre{font-size:13px;line-height:1.23;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+  .pass{color:#075738}.fail{color:#9a1322}.pass,.fail{font-size:13px;font-weight:bold}
+</style></head>
+<body><main><h1>Career Research Assistant</h1><p><code>POST /career/analyze</code> · 8 tested requests · Simulated provider responses · actual HTTP requests and tool execution</p>
+    <article>
+      <header><h2>Frontend developer in India</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;targetRole&quot;: &quot;Frontend Developer&quot;,
+  &quot;currentSkills&quot;: [
+    &quot;React&quot;,
+    &quot;CSS&quot;
+  ],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;India&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Market requirements for Frontend Developer (sample): An India-based junior frontend role asks for React, TypeScript, accessibility and browser testing.\nStrengths: React, CSS\nSkill gaps: Prioritize the core requirements above.\nWeek 1: Study the core building blocks.\nWeek 2: Create a small version and add tests.\nWeek 3: Deploy and document it.\nWeek 4: Polish the project and practise explaining decisions.\nProject: Build a role-specific portfolio project with a README.\nSource: https://example.com/india/frontend&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Backend developer in India</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;targetRole&quot;: &quot;Backend Developer&quot;,
+  &quot;currentSkills&quot;: [
+    &quot;JavaScript&quot;,
+    &quot;Node.js&quot;
+  ],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;India&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Market requirements for Backend Developer (sample): A junior India posting asks for Node.js, SQL, REST API design and Docker.\nStrengths: JavaScript, Node.js\nSkill gaps: Prioritize the core requirements above.\nWeek 1: Study the core building blocks.\nWeek 2: Create a small version and add tests.\nWeek 3: Deploy and document it.\nWeek 4: Polish the project and practise explaining decisions.\nProject: Build a role-specific portfolio project with a README.\nSource: https://example.com/india/backend&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>AI engineer with no starting skills</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;targetRole&quot;: &quot;AI Engineer&quot;,
+  &quot;currentSkills&quot;: [],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;India&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Market requirements for AI Engineer (sample): An entry-level India posting asks for Python, evaluation basics and a small deployed ML application.\nStrengths: You can start from first principles.\nSkill gaps: Prioritize the core requirements above.\nWeek 1: Study the core building blocks.\nWeek 2: Create a small version and add tests.\nWeek 3: Deploy and document it.\nWeek 4: Polish the project and practise explaining decisions.\nProject: Build a role-specific portfolio project with a README.\nSource: https://example.com/india/ai&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Backend developer in Singapore</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;targetRole&quot;: &quot;Backend Developer&quot;,
+  &quot;currentSkills&quot;: [
+    &quot;Node.js&quot;
+  ],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;Singapore&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Market requirements for Backend Developer (sample): A junior Singapore role asks for Node.js, SQL, REST APIs and automated tests.\nStrengths: Node.js\nSkill gaps: Prioritize the core requirements above.\nWeek 1: Study the core building blocks.\nWeek 2: Create a small version and add tests.\nWeek 3: Deploy and document it.\nWeek 4: Polish the project and practise explaining decisions.\nProject: Build a role-specific portfolio project with a README.\nSource: https://example.com/singapore/backend&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Three-week roadmap</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;targetRole&quot;: &quot;Frontend Developer&quot;,
+  &quot;currentSkills&quot;: [
+    &quot;React&quot;
+  ],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;India&quot;,
+  &quot;weeksAvailable&quot;: 3
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Market requirements for Frontend Developer (sample): An India-based junior frontend role asks for React, TypeScript, accessibility and browser testing.\nStrengths: React\nSkill gaps: Prioritize the core requirements above.\nWeek 1: Study the core building blocks.\nWeek 2: Create a small version and add tests.\nWeek 3: Deploy and document it.\nProject: Build a role-specific portfolio project with a README.\nSource: https://example.com/india/frontend&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Tavily returns no results</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;targetRole&quot;: &quot;Backend Developer&quot;,
+  &quot;currentSkills&quot;: [
+    &quot;JavaScript&quot;
+  ],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;India&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Search did not return usable evidence for this role and location. Current market requirements could not be verified. Try again with a broader role or location.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Missing target role</h2><span class="pass">HTTP 400 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;targetRole&quot;: &quot;&quot;,
+  &quot;currentSkills&quot;: [
+    &quot;React&quot;
+  ],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;India&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;error&quot;: &quot;Invalid or missing fields: targetRole.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Invalid skills array</h2><span class="pass">HTTP 400 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;targetRole&quot;: &quot;Backend Developer&quot;,
+  &quot;currentSkills&quot;: [
+    &quot;JavaScript&quot;,
+    42
+  ],
+  &quot;experienceLevel&quot;: &quot;Fresher&quot;,
+  &quot;location&quot;: &quot;India&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;error&quot;: &quot;Invalid or missing fields: currentSkills.1.&quot;
+}</pre></div></div>
+    </article></main></body></html>

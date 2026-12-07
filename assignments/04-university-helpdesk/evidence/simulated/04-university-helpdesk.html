@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>University Helpdesk Agent</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;padding:26px 38px;font-family:Arial,sans-serif;background:#eaf0f5;color:#132a40}
+  main{max-width:1520px;margin:auto} h1{margin:0 0 7px;font-size:30px} p{margin:6px 0 14px;font-size:15px}
+  code,pre{font-family:Consolas,monospace} article{border:1px solid #becedc;background:white;border-radius:7px;padding:9px 13px;margin:0 0 8px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #dbe5ed;padding-bottom:5px}
+  h2{font-size:16px;margin:0} h3{font-size:12px;margin:0 0 3px;color:#304c66}
+  .columns{display:grid;grid-template-columns:38% minmax(0,1fr);gap:16px;margin-top:5px}
+  pre{font-size:13px;line-height:1.23;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+  .pass{color:#075738}.fail{color:#9a1322}.pass,.fail{font-size:13px;font-weight:bold}
+</style></head>
+<body><main><h1>University Helpdesk Agent</h1><p><code>POST /helpdesk/chat</code> · 7 tested requests · Simulated provider responses · actual HTTP requests and tool execution</p>
+    <article>
+      <header><h2>Library at 9 PM</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;Can I enter the library at 9 PM?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Yes, 9 PM is within opening hours. The library is open from 8 AM to 10 PM.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Fee deadline</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;When do I have to pay the semester fee?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;The semester fee payment deadline is December 5.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Attendance below threshold</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;Is 70% attendance enough?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Students must maintain a minimum attendance of 75%. Your 70% attendance is below this requirement.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Exam and fee dates</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;When do exams start and when are fees due?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;End-term examinations begin on December 15. The semester fee payment deadline is December 5.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Unknown hostel Wi-Fi policy</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;What is the hostel Wi-Fi password?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;The university information is unavailable for hostel wi-fi.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Scholarship eligibility</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;Am I guaranteed a scholarship with 9.2 CGPA?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Students with a CGPA above 9 are eligible to apply for a merit scholarship. A 9.2 qualifies you to apply, but it does not guarantee an award.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Missing prompt</h2><span class="pass">HTTP 400 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;error&quot;: &quot;Invalid or missing fields: prompt.&quot;
+}</pre></div></div>
+    </article></main></body></html>

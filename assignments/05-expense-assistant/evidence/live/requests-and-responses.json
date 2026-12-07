@@ -1,0 +1,89 @@
+{
+  "mode": "Live Gemini and Tavily",
+  "report": [
+    {
+      "id": "05-expense-assistant",
+      "title": "Smart Expense Assistant",
+      "route": "/expenses/chat",
+      "results": [
+        {
+          "name": "Total expenses",
+          "requestBody": {
+            "prompt": "How much have I spent?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "You have spent a total of ₹13,500 for the simulated month."
+          },
+          "passed": true
+        },
+        {
+          "name": "Food expenses",
+          "requestBody": {
+            "prompt": "How much did I spend on food?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "You spent ₹2,200 on food this month."
+          },
+          "passed": true
+        },
+        {
+          "name": "Highest category and remaining budget",
+          "requestBody": {
+            "prompt": "Where did I spend the most and how much budget remains?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "You spent the most on shopping, with a total of ₹5,500. \n\nAs for your budget, you have ₹6,500 remaining out of your total budget of ₹20,000 (with total recorded expenses being ₹13,500)."
+          },
+          "passed": true
+        },
+        {
+          "name": "Proposed purchase is over budget",
+          "requestBody": {
+            "prompt": "Can I spend another INR 8,000?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Based on your current simulated month's expenses, here is how the proposed INR 8,000 purchase fits into your budget:\n\n* **Current Total Expenses:** INR 13,500\n* **Budget:** INR 20,000\n* **Remaining Budget:** INR 6,500\n* **Balance After Purchase:** -INR 1,500 (Over budget by INR 1,500)\n\nSpending another INR 8,000 would put you over your budget limit of INR 20,000 by INR 1,500, so you cannot make this purchase without exceeding your current budget."
+          },
+          "passed": true
+        },
+        {
+          "name": "Grounded budgeting advice",
+          "requestBody": {
+            "prompt": "How can I reduce expenses?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Based on your recorded expenses for this month (totaling ₹13,500), here is the breakdown of where your money is going, followed by some voluntary suggestions to help you reduce expenses:\n\n### Current Expense Breakdown (in descending order)\n1. **Shopping:** ₹5,500\n2. **Food:** ₹2,200\n3. **Entertainment:** ₹2,200\n4. **Travel:** ₹1,800\n5. **Utilities:** ₹1,800\n\n---\n\n### Suggestions to Reduce Expenses\n*Note: These suggestions are entirely voluntary and separate from your recorded figures.*\n\n* **Review Shopping Habits:** Shopping is currently your highest expense at ₹5,500 (over 40% of your total spending). Setting a strict monthly limit for non-essential purchases or waiting 24 hours before making impulse buys can significantly lower this category.\n* **Optimize Food and Entertainment:** Food and entertainment both stand at ₹2,200. Reducing dining out, cooking more meals at home, or looking for free or low-cost entertainment options can yield quick savings.\n* **Evaluate Travel and Utilities:** While travel (₹1,800) and utilities (₹1,800) are lower, you could look into carpooling, using public transit, or being mindful of energy consumption to trim these fixed costs further."
+          },
+          "passed": true
+        },
+        {
+          "name": "Unknown category",
+          "requestBody": {
+            "prompt": "How much did I spend on rent?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "You did not record any spending for rent this simulated month."
+          },
+          "passed": true
+        },
+        {
+          "name": "Invalid prompt type",
+          "requestBody": {
+            "prompt": 12
+          },
+          "status": 400,
+          "responseBody": {
+            "error": "Invalid or missing fields: prompt."
+          },
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

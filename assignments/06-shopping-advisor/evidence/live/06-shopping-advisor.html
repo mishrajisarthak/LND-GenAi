@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Shopping Advisor and Market Comparison Agent</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;padding:26px 38px;font-family:Arial,sans-serif;background:#eaf0f5;color:#132a40}
+  main{max-width:1520px;margin:auto} h1{margin:0 0 7px;font-size:30px} p{margin:6px 0 14px;font-size:15px}
+  code,pre{font-family:Consolas,monospace} article{border:1px solid #becedc;background:white;border-radius:7px;padding:9px 13px;margin:0 0 8px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #dbe5ed;padding-bottom:5px}
+  h2{font-size:16px;margin:0} h3{font-size:12px;margin:0 0 3px;color:#304c66}
+  .columns{display:grid;grid-template-columns:38% minmax(0,1fr);gap:16px;margin-top:5px}
+  pre{font-size:13px;line-height:1.23;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+  .pass{color:#075738}.fail{color:#9a1322}.pass,.fail{font-size:13px;font-weight:bold}
+</style></head>
+<body><main><h1>Shopping Advisor and Market Comparison Agent</h1><p><code>POST /shopping/chat</code> · 8 tested requests · Live Gemini and Tavily</p>
+    <article>
+      <header><h2>MacBook store price</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;What is your price for the MacBook Air?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;The MacBook Air is available in our store for **₹90,000**. We currently have 3 units in stock.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Inclusive price with stock</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;List store laptops that cost at most INR 60,000.&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Here are the laptops available in the store that cost at most INR 60,000:\n\n* **Lenovo IdeaPad**\n  * **Price:** INR 45,000\n  * **RAM:** 8GB\n  * **Stock:** In stock (8 available)\n\n* **ASUS Vivobook**\n  * **Price:** INR 55,000\n  * **RAM:** 16GB\n  * **Stock:** In stock (5 available)\n\n* **Dell Inspiron**\n  * **Price:** INR 60,000\n  * **RAM:** 16GB\n  * **Stock:** Out of stock *(Note: Currently unavailable for purchase)*&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Dell stock check</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;Is the Dell Inspiron available?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;The Dell Inspiron (16GB RAM) is currently **out of stock** in our store. Its listed price is ₹60,000, but because it is out of stock, it cannot be purchased at this time.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Available 16GB laptop</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;Recommend an available 16GB laptop within INR 60,000.&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;I found two laptops in our catalogue matching your requirements (16GB RAM and under INR 60,000):\n\n1. **ASUS Vivobook**\n   * **Price:** INR 55,000\n   * **RAM:** 16GB\n   * **Stock Status:** **In Stock** (5 units available)\n\n2. **Dell Inspiron**\n   * **Price:** INR 60,000\n   * **RAM:** 16GB\n   * **Stock Status:** **Out of Stock**\n\n**Recommendation:**\nSince the Dell Inspiron is currently out of stock, I recommend the **ASUS Vivobook**. At **INR 55,000**, it fits comfortably within your INR 60,000 budget, comes with the 16GB RAM you need, and is currently available to purchase.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Online ASUS comparison</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;Compare your ASUS Vivobook with online prices in India.&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;In our store catalogue, the **ASUS Vivobook** is listed at **₹55,000** with **16GB of RAM** and is currently in stock (5 units available). \n\nWhen comparing this to online retail pricing across India, exact pricing varies significantly depending on the specific generation, processor (such as Intel Core i3, i5, i7, Core Ultra, or Ryzen), and screen size:\n\n* **Official ASUS Eshop &amp; Major E-commerce (Amazon.in / Flipkart):** Entry-level to mid-range configurations with 16GB RAM typically range from **₹52,990 to ₹79,990** depending on ongoing promotions and generational specs.\n* **Higher-end Models:** Advanced configurations (such as Vivobook S-series OLED models or Core i9 / Core Ultra 7 variants) frequently range from **₹94,990 up to ₹1,31,990**. \n\n*Source references:*\n* [ASUS India Eshop](https://www.asus.com/in/content/eshop-everyday-laptops)\n* [Tech Stories India (Amazon India pricing coverage)](https://techstoriesindia.in/2025/02/asus-vivobook-16-x1605va-mb9947ws)\n* [CashKr Vivobook Price Guide](https://www.cashkr.com/articles/asus-zenbook-and-vivobook-price-in-india)\n\n*Note: Because ASUS Vivobook model numbers cover a vast array of hardware configurations, external price comparisons may not reflect the exact internal processor specifications of our store&#39;s model.*&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Laptop and accessories bundle</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;Recommend a laptop, mouse and keyboard together within INR 60,000.&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Here are two bundle options available within your INR 60,000 budget, including a laptop, mouse, and keyboard:\n\n### Option 1: Performance-Focused Bundle (INR 60,000 total)\n* **Laptop:** **ASUS Vivobook** — **INR 55,000** *(16GB RAM, In Stock: 5)*\n* **Mouse:** **Logitech Mouse** — **INR 1,500** *(In Stock: 20)*\n* **Keyboard:** **Mechanical Keyboard** — **INR 3,500** *(In Stock: 12)*\n* **Total:** INR 60,000 *(Fits your budget exactly and all items are in stock)*\n\n### Option 2: Value-Focused Bundle (INR 50,000 total)\n* **Laptop:** **Lenovo IdeaPad** — **INR 45,000** *(8GB RAM, In Stock: 8)*\n* **Mouse:** **Logitech Mouse** — **INR 1,500** *(In Stock: 20)*\n* **Keyboard:** **Mechanical Keyboard** — **INR 3,500** *(In Stock: 12)*\n* **Total:** INR 50,000 *(Saves INR 10,000 while including all items in stock)*\n\n*(Note: The Dell Inspiron is also listed in our catalog at INR 60,000, but it is currently out of stock, so it cannot be recommended for immediate purchase).*&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>General operating-system question</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;What is an operating system?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;An **operating system (OS)** is the fundamental system software that manages a computer&#39;s hardware and software resources, and provides common services for computer programs. Think of it as the core manager that sits between the computer&#39;s physical hardware (like the CPU, memory, storage, and peripherals) and the user or application software (like web browsers, games, or word processors).\n\n### Key Functions of an Operating System:\n1. **Hardware Management:** The OS controls and coordinates hardware components. For example, it allocates processor time (CPU scheduling), manages system memory (RAM), and communicates with attached devices like keyboards, mice, monitors, and printers through device drivers.\n2. **Process and Task Management:** It handles running programs (processes), ensuring they share the CPU fairly and safely without interfering with one another. It allows multitasking, letting you run multiple applications simultaneously.\n3. **File System Organization:** The OS organizes, reads, and writes data to storage devices (like hard drives, SSDs, and USB flash drives) in a structured hierarchy of files and folders.\n4. **Security and Access Control:** It manages user accounts, permissions, and passwords to ensure that unauthorized users cannot access sensitive data or system settings.\n5. **User Interface (UI):** It provides a way for users to interact with the device. This can be graphical (a **GUI** with windows, icons, and menus, like Windows or macOS) or text-based (a **CLI** or command-line interface, like Linux terminals or MS-DOS).\n\n### Common Examples:\n* **For Desktops and Laptops:** Microsoft Windows, Apple macOS, and Linux (e.g., Ubuntu, Fedora).\n* **For Mobile Devices:** Google Android and Apple iOS.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Empty prompt</h2><span class="pass">HTTP 400 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;error&quot;: &quot;Invalid or missing fields: prompt.&quot;
+}</pre></div></div>
+    </article></main></body></html>

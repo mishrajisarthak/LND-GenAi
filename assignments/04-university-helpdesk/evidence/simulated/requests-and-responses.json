@@ -1,0 +1,87 @@
+{
+  "mode": "Simulated provider responses · actual HTTP requests and tool execution",
+  "report": [
+    {
+      "id": "04-university-helpdesk",
+      "title": "University Helpdesk Agent",
+      "route": "/helpdesk/chat",
+      "results": [
+        {
+          "name": "Library at 9 PM",
+          "requestBody": {
+            "prompt": "Can I enter the library at 9 PM?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Yes, 9 PM is within opening hours. The library is open from 8 AM to 10 PM."
+          },
+          "passed": true
+        },
+        {
+          "name": "Fee deadline",
+          "requestBody": {
+            "prompt": "When do I have to pay the semester fee?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "The semester fee payment deadline is December 5."
+          },
+          "passed": true
+        },
+        {
+          "name": "Attendance below threshold",
+          "requestBody": {
+            "prompt": "Is 70% attendance enough?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Students must maintain a minimum attendance of 75%. Your 70% attendance is below this requirement."
+          },
+          "passed": true
+        },
+        {
+          "name": "Exam and fee dates",
+          "requestBody": {
+            "prompt": "When do exams start and when are fees due?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "End-term examinations begin on December 15. The semester fee payment deadline is December 5."
+          },
+          "passed": true
+        },
+        {
+          "name": "Unknown hostel Wi-Fi policy",
+          "requestBody": {
+            "prompt": "What is the hostel Wi-Fi password?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "The university information is unavailable for hostel wi-fi."
+          },
+          "passed": true
+        },
+        {
+          "name": "Scholarship eligibility",
+          "requestBody": {
+            "prompt": "Am I guaranteed a scholarship with 9.2 CGPA?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Students with a CGPA above 9 are eligible to apply for a merit scholarship. A 9.2 qualifies you to apply, but it does not guarantee an award."
+          },
+          "passed": true
+        },
+        {
+          "name": "Missing prompt",
+          "requestBody": {},
+          "status": 400,
+          "responseBody": {
+            "error": "Invalid or missing fields: prompt."
+          },
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

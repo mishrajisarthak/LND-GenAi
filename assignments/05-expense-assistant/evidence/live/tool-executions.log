@@ -1,0 +1,10 @@
+Live Gemini and Tavily
+
+[tool] expenses get_total_expenses {}
+[tool] expenses get_category_expenses {"category":"food"}
+[tool] expenses get_expense_breakdown {}
+[tool] expenses get_budget_status {}
+[tool] expenses get_budget_status {"proposedAmount":8000}
+[tool] expenses get_expense_breakdown {}
+[tool] expenses get_total_expenses {}
+[tool] expenses get_category_expenses {"category":"Rent"}

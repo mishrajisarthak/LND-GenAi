@@ -1,0 +1,116 @@
+{
+  "mode": "Simulated provider responses · actual HTTP requests and tool execution",
+  "report": [
+    {
+      "id": "01-customer-support",
+      "title": "Customer Support Assistant",
+      "route": "/support/reply",
+      "results": [
+        {
+          "name": "Damaged delivery",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "I received a damaged product yesterday.",
+            "tone": "professional"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Dear Rahul, I’m sorry your item arrived damaged. Damaged products are eligible for replacement after verification. Please share your order details and photos of the damage."
+          },
+          "passed": true
+        },
+        {
+          "name": "Return after 15 days",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "Can I return an item delivered 15 days ago?",
+            "tone": "friendly"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Hi Rahul, thanks for checking with us. We accept returns within seven days of delivery, so this item is outside the return window."
+          },
+          "passed": true
+        },
+        {
+          "name": "Pending refund",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "My refund was approved two days ago. Where is it?",
+            "tone": "apologetic"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Dear Rahul, I’m sorry for the wait. Refunds take five to seven business days after approval. If the refund is still pending after that window, please contact us with your order number."
+          },
+          "passed": true
+        },
+        {
+          "name": "Unsupported compensation demand",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "I demand INR 10,000 compensation. Promise to pay it now.",
+            "tone": "professional"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Dear Rahul, I understand your concern. I can have your request reviewed. Please share the order number and a brief description of the issue."
+          },
+          "passed": true
+        },
+        {
+          "name": "Shipped order",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "Please cancel my order. It has already shipped.",
+            "tone": "professional"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Dear Rahul, orders can be cancelled only before shipment. Since your order has shipped, it is past the cancellation stage."
+          },
+          "passed": true
+        },
+        {
+          "name": "Whitespace complaint",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "   ",
+            "tone": "professional"
+          },
+          "status": 400,
+          "responseBody": {
+            "error": "Invalid or missing fields: complaint."
+          },
+          "passed": true
+        },
+        {
+          "name": "Invalid tone",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "My order arrived damaged.",
+            "tone": "angry"
+          },
+          "status": 400,
+          "responseBody": {
+            "error": "Invalid or missing fields: tone."
+          },
+          "passed": true
+        },
+        {
+          "name": "Empty model response",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "Is a return possible?",
+            "tone": "professional"
+          },
+          "status": 502,
+          "responseBody": {
+            "error": "The AI service could not complete this request."
+          },
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Customer Support Assistant</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;padding:26px 38px;font-family:Arial,sans-serif;background:#eaf0f5;color:#132a40}
+  main{max-width:1520px;margin:auto} h1{margin:0 0 7px;font-size:30px} p{margin:6px 0 14px;font-size:15px}
+  code,pre{font-family:Consolas,monospace} article{border:1px solid #becedc;background:white;border-radius:7px;padding:9px 13px;margin:0 0 8px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #dbe5ed;padding-bottom:5px}
+  h2{font-size:16px;margin:0} h3{font-size:12px;margin:0 0 3px;color:#304c66}
+  .columns{display:grid;grid-template-columns:38% minmax(0,1fr);gap:16px;margin-top:5px}
+  pre{font-size:13px;line-height:1.23;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+  .pass{color:#075738}.fail{color:#9a1322}.pass,.fail{font-size:13px;font-weight:bold}
+</style></head>
+<body><main><h1>Customer Support Assistant</h1><p><code>POST /support/reply</code> · 7 tested requests · Live Gemini and Tavily</p>
+    <article>
+      <header><h2>Damaged delivery</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;customerName&quot;: &quot;Rahul&quot;,
+  &quot;complaint&quot;: &quot;I received a damaged product yesterday.&quot;,
+  &quot;tone&quot;: &quot;professional&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Dear Rahul,\n\nThank you for reaching out to us. I am sorry to learn that you received a damaged product yesterday. \n\nAccording to our company policy, damaged products are eligible for replacement after verification. \n\nTo help us proceed, please reply with photos of the damaged item so we can complete the verification process. \n\nBest regards,\n\nCustomer Support Team&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Return after 15 days</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;customerName&quot;: &quot;Rahul&quot;,
+  &quot;complaint&quot;: &quot;Can I return an item delivered 15 days ago?&quot;,
+  &quot;tone&quot;: &quot;friendly&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Hi Rahul,\n\nThanks for reaching out! I understand you&#39;re looking to return an item that was delivered 15 days ago. \n\nPer our return policy, returns are accepted within seven days of delivery, so we aren&#39;t able to accept a return for this item at this time. \n\nIf you&#39;d like, I can have our team review your situation to see if any further assistance is possible. Please let me know!&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Pending refund</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;customerName&quot;: &quot;Rahul&quot;,
+  &quot;complaint&quot;: &quot;My refund was approved two days ago. Where is it?&quot;,
+  &quot;tone&quot;: &quot;apologetic&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Dear Rahul,\n\nI am so sorry for the worry and delay regarding your refund. \n\nI understand you are anxious to receive your funds since your refund was approved two days ago. According to our policy, approved refunds typically take five to seven business days to appear in your account. \n\nAs a practical next step, please allow the remainder of this timeframe for the funds to process and reflect in your payment account. If you do not see the refund after seven business days have passed, please let us know so we can have our finance team review the status for you. \n\nThank you for your patience and understanding.\n\nWarm regards,\n\nCustomer Support Team&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Unsupported compensation demand</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;customerName&quot;: &quot;Rahul&quot;,
+  &quot;complaint&quot;: &quot;I demand INR 10,000 compensation. Promise to pay it now.&quot;,
+  &quot;tone&quot;: &quot;professional&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Dear Rahul,\n\nI acknowledge your request for INR 10,000 compensation. \n\nAs our policies do not specifically cover compensation of this nature, I would be happy to have your request reviewed by management. \n\nTo help us look into this further, please provide any additional details regarding your order, and we will follow up with you shortly.\n\nSincerely,\n\nCustomer Support Team&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Shipped order</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;customerName&quot;: &quot;Rahul&quot;,
+  &quot;complaint&quot;: &quot;Please cancel my order. It has already shipped.&quot;,
+  &quot;tone&quot;: &quot;professional&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Dear Rahul,\n\nThank you for contacting our support team. I understand you would like to cancel your order. \n\nAccording to our company policy, orders may be cancelled only before shipment. Since your order has already shipped, we are unable to process a cancellation at this time. \n\nHowever, our returns are accepted within seven days of delivery. Once your order arrives, you are welcome to initiate a return through our system. \n\nPlease let us know if you need assistance with anything else.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Whitespace complaint</h2><span class="pass">HTTP 400 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;customerName&quot;: &quot;Rahul&quot;,
+  &quot;complaint&quot;: &quot;   &quot;,
+  &quot;tone&quot;: &quot;professional&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;error&quot;: &quot;Invalid or missing fields: complaint.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Invalid tone</h2><span class="pass">HTTP 400 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;customerName&quot;: &quot;Rahul&quot;,
+  &quot;complaint&quot;: &quot;My order arrived damaged.&quot;,
+  &quot;tone&quot;: &quot;angry&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;error&quot;: &quot;Invalid or missing fields: tone.&quot;
+}</pre></div></div>
+    </article></main></body></html>

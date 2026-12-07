@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Smart Expense Assistant</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;padding:26px 38px;font-family:Arial,sans-serif;background:#eaf0f5;color:#132a40}
+  main{max-width:1520px;margin:auto} h1{margin:0 0 7px;font-size:30px} p{margin:6px 0 14px;font-size:15px}
+  code,pre{font-family:Consolas,monospace} article{border:1px solid #becedc;background:white;border-radius:7px;padding:9px 13px;margin:0 0 8px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #dbe5ed;padding-bottom:5px}
+  h2{font-size:16px;margin:0} h3{font-size:12px;margin:0 0 3px;color:#304c66}
+  .columns{display:grid;grid-template-columns:38% minmax(0,1fr);gap:16px;margin-top:5px}
+  pre{font-size:13px;line-height:1.23;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+  .pass{color:#075738}.fail{color:#9a1322}.pass,.fail{font-size:13px;font-weight:bold}
+</style></head>
+<body><main><h1>Smart Expense Assistant</h1><p><code>POST /expenses/chat</code> · 7 tested requests · Simulated provider responses · actual HTTP requests and tool execution</p>
+    <article>
+      <header><h2>Total expenses</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;How much have I spent?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;You spent INR 13,500 this month.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Food expenses</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;How much did I spend on food?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;You spent INR 2,200 on food.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Highest category and remaining budget</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;Where did I spend the most and how much budget remains?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;shopping was your highest category at INR 5,500. You have INR 6,500 remaining.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Proposed purchase is over budget</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;Can I spend another INR 8,000?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Spending INR 8,000 would exceed your remaining budget by INR 1,500.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Grounded budgeting advice</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;How can I reduce expenses?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;Start with shopping, your largest category at INR 5,500. Consider delaying discretionary purchases.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Unknown category</h2><span class="pass">HTTP 200 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: &quot;How much did I spend on rent?&quot;
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;response&quot;: &quot;There are no recorded expenses in the rent category.&quot;
+}</pre></div></div>
+    </article>
+    <article>
+      <header><h2>Invalid prompt type</h2><span class="pass">HTTP 400 · PASS</span></header>
+      <div class="columns"><div><h3>Request JSON</h3><pre>{
+  &quot;prompt&quot;: 12
+}</pre></div>
+      <div><h3>Response JSON</h3><pre>{
+  &quot;error&quot;: &quot;Invalid or missing fields: prompt.&quot;
+}</pre></div></div>
+    </article></main></body></html>

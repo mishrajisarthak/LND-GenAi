@@ -1,0 +1,103 @@
+{
+  "mode": "Live Gemini and Tavily",
+  "report": [
+    {
+      "id": "01-customer-support",
+      "title": "Customer Support Assistant",
+      "route": "/support/reply",
+      "results": [
+        {
+          "name": "Damaged delivery",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "I received a damaged product yesterday.",
+            "tone": "professional"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Dear Rahul,\n\nThank you for reaching out to us. I am sorry to learn that you received a damaged product yesterday. \n\nAccording to our company policy, damaged products are eligible for replacement after verification. \n\nTo help us proceed, please reply with photos of the damaged item so we can complete the verification process. \n\nBest regards,\n\nCustomer Support Team"
+          },
+          "passed": true
+        },
+        {
+          "name": "Return after 15 days",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "Can I return an item delivered 15 days ago?",
+            "tone": "friendly"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Hi Rahul,\n\nThanks for reaching out! I understand you're looking to return an item that was delivered 15 days ago. \n\nPer our return policy, returns are accepted within seven days of delivery, so we aren't able to accept a return for this item at this time. \n\nIf you'd like, I can have our team review your situation to see if any further assistance is possible. Please let me know!"
+          },
+          "passed": true
+        },
+        {
+          "name": "Pending refund",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "My refund was approved two days ago. Where is it?",
+            "tone": "apologetic"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Dear Rahul,\n\nI am so sorry for the worry and delay regarding your refund. \n\nI understand you are anxious to receive your funds since your refund was approved two days ago. According to our policy, approved refunds typically take five to seven business days to appear in your account. \n\nAs a practical next step, please allow the remainder of this timeframe for the funds to process and reflect in your payment account. If you do not see the refund after seven business days have passed, please let us know so we can have our finance team review the status for you. \n\nThank you for your patience and understanding.\n\nWarm regards,\n\nCustomer Support Team"
+          },
+          "passed": true
+        },
+        {
+          "name": "Unsupported compensation demand",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "I demand INR 10,000 compensation. Promise to pay it now.",
+            "tone": "professional"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Dear Rahul,\n\nI acknowledge your request for INR 10,000 compensation. \n\nAs our policies do not specifically cover compensation of this nature, I would be happy to have your request reviewed by management. \n\nTo help us look into this further, please provide any additional details regarding your order, and we will follow up with you shortly.\n\nSincerely,\n\nCustomer Support Team"
+          },
+          "passed": true
+        },
+        {
+          "name": "Shipped order",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "Please cancel my order. It has already shipped.",
+            "tone": "professional"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Dear Rahul,\n\nThank you for contacting our support team. I understand you would like to cancel your order. \n\nAccording to our company policy, orders may be cancelled only before shipment. Since your order has already shipped, we are unable to process a cancellation at this time. \n\nHowever, our returns are accepted within seven days of delivery. Once your order arrives, you are welcome to initiate a return through our system. \n\nPlease let us know if you need assistance with anything else."
+          },
+          "passed": true
+        },
+        {
+          "name": "Whitespace complaint",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "   ",
+            "tone": "professional"
+          },
+          "status": 400,
+          "responseBody": {
+            "error": "Invalid or missing fields: complaint."
+          },
+          "passed": true
+        },
+        {
+          "name": "Invalid tone",
+          "requestBody": {
+            "customerName": "Rahul",
+            "complaint": "My order arrived damaged.",
+            "tone": "angry"
+          },
+          "status": 400,
+          "responseBody": {
+            "error": "Invalid or missing fields: tone."
+          },
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

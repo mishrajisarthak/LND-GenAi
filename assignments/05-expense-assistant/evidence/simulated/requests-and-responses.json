@@ -1,0 +1,89 @@
+{
+  "mode": "Simulated provider responses · actual HTTP requests and tool execution",
+  "report": [
+    {
+      "id": "05-expense-assistant",
+      "title": "Smart Expense Assistant",
+      "route": "/expenses/chat",
+      "results": [
+        {
+          "name": "Total expenses",
+          "requestBody": {
+            "prompt": "How much have I spent?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "You spent INR 13,500 this month."
+          },
+          "passed": true
+        },
+        {
+          "name": "Food expenses",
+          "requestBody": {
+            "prompt": "How much did I spend on food?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "You spent INR 2,200 on food."
+          },
+          "passed": true
+        },
+        {
+          "name": "Highest category and remaining budget",
+          "requestBody": {
+            "prompt": "Where did I spend the most and how much budget remains?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "shopping was your highest category at INR 5,500. You have INR 6,500 remaining."
+          },
+          "passed": true
+        },
+        {
+          "name": "Proposed purchase is over budget",
+          "requestBody": {
+            "prompt": "Can I spend another INR 8,000?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Spending INR 8,000 would exceed your remaining budget by INR 1,500."
+          },
+          "passed": true
+        },
+        {
+          "name": "Grounded budgeting advice",
+          "requestBody": {
+            "prompt": "How can I reduce expenses?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Start with shopping, your largest category at INR 5,500. Consider delaying discretionary purchases."
+          },
+          "passed": true
+        },
+        {
+          "name": "Unknown category",
+          "requestBody": {
+            "prompt": "How much did I spend on rent?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "There are no recorded expenses in the rent category."
+          },
+          "passed": true
+        },
+        {
+          "name": "Invalid prompt type",
+          "requestBody": {
+            "prompt": 12
+          },
+          "status": 400,
+          "responseBody": {
+            "error": "Invalid or missing fields: prompt."
+          },
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

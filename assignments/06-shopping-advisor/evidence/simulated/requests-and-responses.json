@@ -1,0 +1,100 @@
+{
+  "mode": "Simulated provider responses · actual HTTP requests and tool execution",
+  "report": [
+    {
+      "id": "06-shopping-advisor",
+      "title": "Shopping Advisor and Market Comparison Agent",
+      "route": "/shopping/chat",
+      "results": [
+        {
+          "name": "MacBook store price",
+          "requestBody": {
+            "prompt": "What is your price for the MacBook Air?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Our MacBook Air costs INR 90,000."
+          },
+          "passed": true
+        },
+        {
+          "name": "Inclusive price with stock",
+          "requestBody": {
+            "prompt": "List store laptops that cost at most INR 60,000."
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Lenovo IdeaPad: INR 45,000 (in stock)\nASUS Vivobook: INR 55,000 (in stock)\nDell Inspiron: INR 60,000 (out of stock)"
+          },
+          "passed": true
+        },
+        {
+          "name": "Dell stock check",
+          "requestBody": {
+            "prompt": "Is the Dell Inspiron available?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Dell Inspiron is out of stock."
+          },
+          "passed": true
+        },
+        {
+          "name": "Available 16GB laptop",
+          "requestBody": {
+            "prompt": "Recommend an available 16GB laptop within INR 60,000."
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Choose the ASUS Vivobook, which has 16GB RAM, costs INR 55,000, and is in stock."
+          },
+          "passed": true
+        },
+        {
+          "name": "Online ASUS comparison",
+          "requestBody": {
+            "prompt": "Compare your ASUS Vivobook with online prices in India."
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "Store: ASUS Vivobook costs INR 55,000. External sample: A fictional India listing shows one ASUS Vivobook variant at INR 57,999. Check the exact model and configuration before comparing. Source: https://example.com/india/vivobook"
+          },
+          "passed": true
+        },
+        {
+          "name": "Laptop and accessories bundle",
+          "requestBody": {
+            "prompt": "Recommend a laptop, mouse and keyboard together within INR 60,000."
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "ASUS Vivobook, Logitech Mouse, Mechanical Keyboard total INR 60,000. The bundle is in stock and within budget."
+          },
+          "passed": true
+        },
+        {
+          "name": "General operating-system question",
+          "requestBody": {
+            "prompt": "What is an operating system?"
+          },
+          "status": 200,
+          "responseBody": {
+            "response": "An operating system manages hardware resources and provides services that programs use, such as file storage, memory management and input/output."
+          },
+          "passed": true
+        },
+        {
+          "name": "Empty prompt",
+          "requestBody": {
+            "prompt": ""
+          },
+          "status": 400,
+          "responseBody": {
+            "error": "Invalid or missing fields: prompt."
+          },
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
