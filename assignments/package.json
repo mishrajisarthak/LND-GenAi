@@ -1,0 +1,19 @@
+{
+  "name": "lnd-weeks-2-3",
+  "private": true,
+  "type": "module",
+  "workspaces": ["week-2", "week-3"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "start:week2": "npm start --workspace week-2",
+    "start:week3": "npm start --workspace week-3",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "test:browser": "node tests/browser.js",
+    "test:live": "node tests/live.js"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.1.0",
+    "playwright": "^1.56.0"
+  }
+}
