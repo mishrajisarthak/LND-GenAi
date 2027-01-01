@@ -1,0 +1,11 @@
+# Architecture
+
+`week-2` and `week-3` are npm workspaces with separate Express entry points and React/Vite builds. Root `package-lock.json` pins installation; Week 1 retains its original manifests and lockfiles. Runtime dependencies are declared in each new week manifest. `shared` owns validation, HTTP defaults, LangChain Gemini invocation, UI utilities and styles.
+
+Week 2 request flow: React form → same-origin Express route/controller → deterministic validation → Mongoose reference lookup → prompt module + saved context → reusable model service → successful output validation → database write → React display. Study preview stops before a write; confirmation doesn't call the model. Human feedback approval is a separate conditional state transition.
+
+Week 3 request flow: stable React conversation ID → tutor service → ID/prompt validation and pending-ID guard → selected memory adapter → chronological history → system + history + current question → Gemini → successful pair stored → HTTP response. Map and Mongo adapters implement compatible asynchronous history/append methods. Unsafe ArrayMemory and StatelessMemory are isolated demonstration exercises, never mounted routes. Mongo mode adds normal GET queries for lists/history; no model call is needed for retrieval.
+
+Production entry points bind 127.0.0.1 and require a real key; no fixture can be selected by environment. Fixtures exist only under `tests` or the explicitly synthetic demonstration. Model errors are sanitized as 502; database errors as 500. JSON size limits, type/length/ID validation, same-origin checks, CSP and React text rendering cover the local threat surface. IDs are not authorization, and this architecture must not be publicly deployed without a separate design decision.
+
+Trade-offs: one UI per week reduces duplicated setup while modules remain individually evaluable. Plain JavaScript matches the course; build/API/browser tests substitute for static typing. No transaction/replica-set requirement was added to the standalone MongoDB assignment. Partial-write and concurrency limits are documented in DATABASE.md; no atomicity or production durability is claimed. Growing model context and RAM are deliberately not bounded because windowing/summarization belongs to later classes.

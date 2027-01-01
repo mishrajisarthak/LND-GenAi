@@ -1,0 +1,13 @@
+# Submission review — Weeks 2 and 3
+
+All six missing assignments are implemented in the labeled `week-2` and `week-3` modules. The six original Week 1 projects remain unchanged. Shared npm setup, real runtime Gemini integration, local MongoDB models, React views, environment templates, API/setup documentation and synthetic evidence are included.
+
+Verified: both production builds; 33 API/database tests; 26 Chromium browser checks; 88 recorded backend-test requests and 56 browser-observed API requests; actual temporary MongoDB persistence/indexing and a real Node process restart; no uncaught browser page errors; no 390px horizontal overflow; zero npm-reported vulnerabilities in the new dependency installation. Form label associations found by browser tests were corrected and verified on rerun. Screenshots were inspected visually.
+
+Implemented but not live-verified: Gemini response generation and semantic quality. `npm run test:live` correctly stopped before calling a provider because GEMINI_API_KEY and MONGODB_URI were absent. Test outputs are explicitly labeled model fixtures, with actual temporary MongoDB storage. They do not satisfy the instructor's separate live model-evidence requirement. Configure the two values locally, run the opt-in smoke, and manually review generated budgets, difficulty, correctness and rubric grounding before declaring that checklist complete. Never send API keys in a chat or commit them.
+
+Known classroom constraints: localhost single-user use, no auth/ownership, unbounded context, one-process pending guards, no automatic duplicate-confirm protection, and non-atomic multi-document writes on standalone MongoDB. The assignment READMEs describe partial-write/retry behaviour. No public deployment or real student-data use is supported.
+
+Review score: **9.0/10** against the approved classroom scope: functional correctness 3.8/4 (API/DB tests and restart evidence), UX/accessibility 1.9/2 (26 browser checks plus inspected desktop/mobile screenshots), security/reliability 1.7/2 (validation, local binding, safe rendering, clean audit; documented write/concurrency limitations), documentation/evidence 1.6/2 (per-assignment contracts and synthetic evidence; live Gemini evidence unavailable). This is an evidence-based engineering assessment, not a predicted course grade. The 9.7 target is not claimed because live evidence is blocked by external configuration.
+
+Final release/merge into the submission branch requires the user's approval under their milestone instructions. Changes can be reviewed as a draft pull request without changing the existing main branch.

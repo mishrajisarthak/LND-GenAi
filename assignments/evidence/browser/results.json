@@ -1,0 +1,397 @@
+{
+  "synthetic": true,
+  "model": "deterministic fixture, no Gemini calls",
+  "database": "real temporary MongoDB",
+  "checks": [
+    "W2.01 goal form persists synthetic React goal",
+    "W2.01 generated preview is editable and not auto-saved",
+    "W2.01 explicit confirmation saves edited text",
+    "W2.01 saved plan reopens after browser refresh",
+    "W2.01 provider failure appears without successful preview",
+    "W2.02 create and select saved profile",
+    "W2.02 question set displayed with saved role and level",
+    "W2.02 answer evaluation appears in feedback history",
+    "W2.02 feedback persists after refresh and profile selection",
+    "W2.02 provider error is visible",
+    "W2.03 rubric creation uses editable criteria",
+    "W2.03 summary and code submission saved",
+    "W2.03 AI result remains draft pending approval",
+    "W2.03 edited approval preserves original draft and removes repeat action",
+    "W2.03 approved feedback persists after refresh",
+    "W3.02 empty prompt cannot send",
+    "W3.02 two turns use stable UUID; New Chat/switch disabled during pending request",
+    "W3.02 new chat gets distinct ID, empty transcript and isolated server context",
+    "W3.02 switching back restores matching transcript",
+    "W3.02 failed response leaves transcript intact and shows error",
+    "W3.02 clear selected chat clears UI and server history",
+    "W3.02 Map-mode local chats disappear on refresh",
+    "W3.03 Mongo mode reopens saved chat after refresh",
+    "Responsive chat has no horizontal overflow at 390px",
+    "Responsive Week 2 dashboard has no horizontal overflow at 390px",
+    "No uncaught browser page errors in all tested journeys"
+  ],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/api/goals",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/goals",
+      "body": {
+        "subject": "React",
+        "topics": [
+          "Hooks",
+          "Routing",
+          "Redux"
+        ],
+        "deadline": "2027-01-05",
+        "hoursPerDay": 1.5,
+        "proficiency": "Beginner"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/goals",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "body": {
+        "goalId": "6b37ac696b45e34633ece771"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/plans/confirm",
+      "body": {
+        "goalId": "6b37ac696b45e34633ece771",
+        "days": 5,
+        "availableHours": 7.5,
+        "goalVersion": "2027-01-01T13:38:49.052Z",
+        "generatedPlan": "Approved browser exercise plan"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/goals",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/plans/preview",
+      "body": {
+        "goalId": "6b37ac696b45e34633ece771"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/profiles",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/profiles",
+      "body": {
+        "role": "Frontend Developer",
+        "experienceLevel": "Intermediate",
+        "topics": [
+          "JavaScript",
+          "React",
+          "browser APIs"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/profiles",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/practice/generate",
+      "body": {
+        "profileId": "6b37ac696b45e34633ece773",
+        "questionCount": 5
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/profiles/6b37ac696b45e34633ece773/practice",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/profiles/6b37ac696b45e34633ece773/reviews",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/practice/review",
+      "body": {
+        "profileId": "6b37ac696b45e34633ece773",
+        "question": "Explain closures",
+        "answer": "A closure retains access to outer lexical scope."
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/profiles/6b37ac696b45e34633ece773/practice",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/profiles/6b37ac696b45e34633ece773/reviews",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/goals",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/profiles",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/profiles/6b37ac696b45e34633ece773/practice",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/profiles/6b37ac696b45e34633ece773/reviews",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/practice/generate",
+      "body": {
+        "profileId": "6b37ac696b45e34633ece773",
+        "questionCount": 5
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/rubrics",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/submissions",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/rubrics",
+      "body": {
+        "title": "Synthetic API assignment",
+        "assignmentInstructions": "Implement a validated API with clear error handling.",
+        "criteria": [
+          {
+            "name": "Functionality",
+            "description": "Assess functionality using only supplied evidence."
+          },
+          {
+            "name": "Validation",
+            "description": "Assess validation using only supplied evidence."
+          },
+          {
+            "name": "Error handling",
+            "description": "Assess error handling using only supplied evidence."
+          },
+          {
+            "name": "Code organization",
+            "description": "Assess code organization using only supplied evidence."
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/rubrics",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/submissions",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/submissions",
+      "body": {
+        "rubricId": "6b37ac6a6b45e34633ece776",
+        "projectName": "Synthetic task API",
+        "summary": "Synthetic API validates name before processing.",
+        "codeExcerpt": "if (!name) return res.sendStatus(400);"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/rubrics",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/submissions",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/submissions/6b37ac6a6b45e34633ece77b/reviews",
+      "body": {}
+    },
+    {
+      "method": "GET",
+      "path": "/api/submissions/6b37ac6a6b45e34633ece77b/reviews",
+      "body": null
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/reviews/6b37ac6a6b45e34633ece77c/approve",
+      "body": {
+        "finalFeedback": "Instructor checked supplied evidence. Add validation tests."
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/submissions/6b37ac6a6b45e34633ece77b/reviews",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/rubrics",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/submissions",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/goals",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/rubrics",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/submissions",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/submissions/6b37ac6a6b45e34633ece77b/reviews",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "ca7d5de1-5e7b-454b-87f2-5d81e6259a45",
+        "prompt": "My preferred language is JavaScript."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "ca7d5de1-5e7b-454b-87f2-5d81e6259a45",
+        "prompt": "Explain the previous example."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "a65280b6-350f-44b4-a86e-b98ba18a4cd5",
+        "prompt": "My preferred language is Python."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "ca7d5de1-5e7b-454b-87f2-5d81e6259a45",
+        "prompt": "Trigger a synthetic error"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/tutor/conversations/ca7d5de1-5e7b-454b-87f2-5d81e6259a45",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/tutor/chat",
+      "body": {
+        "conversationId": "22a63755-a036-4897-b1cb-b51040fa9f5e",
+        "prompt": "My preferred language is JavaScript."
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/conversations/22a63755-a036-4897-b1cb-b51040fa9f5e/messages",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/goals",
+      "body": null
+    }
+  ],
+  "pageErrors": []
+}
